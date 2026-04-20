@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nomadica Travel PRO</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial;}
+body{background:#f5f7fb;color:#222;}
+
+header{
+display:flex;justify-content:space-between;align-items:center;
+padding:15px 25px;background:white;
+position:sticky;top:0;box-shadow:0 2px 10px rgba(0,0,0,0.05);
+}
+
+.logo{font-weight:bold;font-size:20px;}
+
+nav a{margin:0 8px;cursor:pointer;text-decoration:none;color:#333;}
+nav a:hover{color:#0077ff;}
+
+section{display:none;padding:30px;}
+.active{display:block;}
+
+.hero{
+height:65vh;
+background:url('https://images.unsplash.com/photo-1503220317375-aaad61436b1b') center/cover;
+display:flex;align-items:center;justify-content:center;
+color:white;text-align:center;
+}
+
+.hero h1{font-size:42px;}
+
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:15px;margin-top:20px;
+}
+
+.card{
+background:white;border-radius:12px;
+overflow:hidden;cursor:pointer;
+box-shadow:0 3px 10px rgba(0,0,0,0.08);
+transition:0.2s;
+}
+
+.card:hover{transform:scale(1.03);}
+
+.card img{width:100%;height:140px;object-fit:cover;}
+.card-content{padding:12px;}
+
+.panel{
+background:white;padding:15px;border-radius:10px;margin-top:15px;
+}
+
+button{
+background:#0077ff;color:white;border:none;
+padding:10px;cursor:pointer;border-radius:6px;
+}
+
+button:hover{background:#005fd1;}
+
+.badge{display:inline-block;background:#eef3ff;padding:5px 10px;border-radius:20px;margin-top:5px;font-size:12px;}
+.total{font-size:20px;font-weight:bold;margin-top:10px;}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="logo">Nomadica Travel ✈️</div>
+<nav>
+<a onclick="show('home')">Головна</a>
+<a onclick="show('tours')">Тури</a>
+<a onclick="show('booking')">Бронювання</a>
+<a onclick="show('about')">Про нас</a>
+</nav>
+</header>
+
+<section id="home" class="active">
+<div class="hero">
+<div>
+<h1>Подорожі без обмежень</h1>
+<p>Обирай, додавай опції і рахуйте вартість онлайн</p>
+</div>
+</div>
+</section>
+
+<section id="tours">
+<h2>🌍 Обери тур</h2>
+<div class="grid" id="tourList"></div>
+</section>
+
+<section id="booking">
+<h2>🧾 Калькулятор бронювання</h2>
+
+<div class="panel">
+<h3>Обраний тур:</h3>
+<p id="selectedTour">Нічого не вибрано</p>
+
+<h4>Додаткові опції:</h4>
+<label><input type="checkbox" onchange="calc()"> Страховка (+50$)</label><br>
+<label><input type="checkbox" onchange="calc()"> Екскурсовод (+120$)</label><br>
+<label><input type="checkbox" onchange="calc()"> Люкс готель (+200$)</label><br>
+
+<div class="total">Сума: <span id="total">0</span>$</div>
+
+<button onclick="alert('Заявку відправлено!')">Забронювати</button>
+</div>
+</section>
+
+<section id="about">
+<h2>Про нас</h2>
+<p style="margin-top:10px;line-height:1.6;">
+Nomadica Travel працює з 2025 року.<br><br>
+Ми організували понад 150 турів по світу.<br>
+Наша система дозволяє підбирати подорожі та одразу рахувати їх вартість онлайн без очікування менеджера.<br><br>
+Ми створюємо сучасний досвід подорожей ✈️
+</p>
+</section>
+
+<script>
+
+let tours = [
+{name:"Європа",price:900,img:"https://images.unsplash.com/photo-1500375592092-40eb2168fd21"},
+{name:"Туреччина",price:700,img:"https://images.unsplash.com/photo-1500674425229-f692875b0ab7"},
+{name:"Єгипет",price:650,img:"https://images.unsplash.com/photo-1483683804023-6ccdb62f86ef"},
+{name:"Україна",price:300,img:"https://images.unsplash.com/photo-1501785888041-af3ef285b470"}
+];
+
+let selectedPrice = 0;
+
+function render(){
+let html="";
+tours.forEach((t,i)=>{
+html+=`
+<div class="card" onclick="selectTour(${i})">
+<img src="${t.img}">
+<div class="card-content">
+<b>${t.name}</b>
+<div class="badge">${t.price}$</div>
+</div>
+</div>`;
+});
+document.getElementById("tourList").innerHTML=html;
+}
+
+function selectTour(i){
+selectedPrice=tours[i].price;
+document.getElementById("selectedTour").innerText=tours[i].name+" - "+tours[i].price+"$";
+show('booking');
+calc();
+}
+
+function calc(){
+let total=selectedPrice;
+let checkboxes=document.querySelectorAll("input[type=checkbox]");
+if(checkboxes[0].checked) total+=50;
+if(checkboxes[1].checked) total+=120;
+if(checkboxes[2].checked) total+=200;
+document.getElementById("total").innerText=total;
+}
+
+function show(id){
+document.querySelectorAll("section").forEach(s=>s.classList.remove("active"));
+document.getElementById(id).classList.add("active");
+}
+
+render();
+
+</script>
+
+</body>
+</html>
